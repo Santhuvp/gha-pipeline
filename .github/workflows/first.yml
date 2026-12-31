@@ -1,24 +1,24 @@
 name: first-workflow
 
-on: 
- push:
-   workflow_dispatch:
+on:
+  push:
+  workflow_dispatch:
 
-   jobs:
-    hello:
+jobs:
+  hello:
     runs-on: ubuntu-latest
     steps:
-    - name: Get the code
-      uses: actions/checkout@v7
-      
-    - name: Say hello
-      run: echo "Hello from Github Actions"
+      - name: Get the code
+        uses: actions/checkout@v7
 
-    - name: Show details
-      run : |
-        echo  "Branch: ${{ github.ref_name }}"
-        echo "Triggered by: ${{ github.event_name }}"
-        ls-la
+      - name: Say hello
+        run: echo "Hello from GitHub Actions"
+
+      - name: Show details
+        run: |
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Triggered by: ${{ github.event_name }}"
+          ls -la
       
     
    
